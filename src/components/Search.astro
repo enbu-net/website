@@ -1,0 +1,22 @@
+---
+import Default from '@astrojs/starlight/components/Search.astro';
+---
+
+<Default {...Astro.props} />
+
+<script>
+	// Starlight builds the Pagefind input when the browser is idle and focuses it
+	// on open only if it already exists. Someone who opens search sooner would be
+	// left without focus in the search box, so focus it once it appears.
+	const container = document.getElementById('starlight__search');
+	const dialog = container?.closest('dialog');
+	if (container && dialog) {
+		const observer = new MutationObserver(() => {
+			const input = container.querySelector('input');
+			if (!input) return;
+			observer.disconnect();
+			if (dialog.open && !(document.activeElement instanceof HTMLInputElement)) input.focus();
+		});
+		observer.observe(container, { childList: true, subtree: true });
+	}
+</script>

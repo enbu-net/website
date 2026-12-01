@@ -93,9 +93,6 @@ test('English pages use the /en paths', async ({ page }) => {
 
 test('documentation search and table of contents work with the keyboard', async ({ page }, testInfo) => {
   await page.goto('/ja/docs/');
-  // Starlight builds the Pagefind input when the browser is idle and focuses it
-  // on open only if it exists, so open the dialog once the input is there.
-  await expect(page.locator('#starlight__search input')).toBeAttached();
   const search = page.getByRole('button', { name: '検索', exact: true });
   await search.press('Enter');
   const dialog = page.getByRole('dialog', { name: '検索' });
