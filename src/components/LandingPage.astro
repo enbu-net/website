@@ -46,12 +46,12 @@ const downloads = [
 
 const translations = {
 	en: {
-		description: 'Manage end-to-end encrypted .env secrets with your team, entirely through GitHub.',
-		ogTitle: 'enbu — .env management, secured by your team',
-		ogDescription: 'A GitHub-native, end-to-end encrypted .env manager for development teams.',
-		title: 'enbu — GitHub-native .env management',
+		description: 'Share your team\'s .env and other files end-to-end encrypted, through an OCI registry or S3-compatible storage you already use.',
+		ogTitle: 'enbu — share your .env, encrypted',
+		ogDescription: 'An open-source, end-to-end encrypted .env manager for development teams.',
+		title: 'enbu — share your .env, encrypted',
 		docs: 'Docs',
-		heroSummary: 'enbu keeps team secrets end-to-end encrypted and moves them through the GitHub workflow you already use.',
+		heroSummary: 'enbu encrypts API keys, passwords and config files on each device and shares them with your team. Keep them in GitHub Container Registry, another OCI registry, or S3-compatible storage. No Git required.',
 		chooseDownload: 'Choose a download',
 		downloadMacos: 'Download for macOS',
 		downloadWindows: 'Download for Windows',
@@ -59,16 +59,16 @@ const translations = {
 		mobileDownload: 'Choose a desktop download',
 		downloadDetail: 'Desktop builds for macOS, Windows, and Linux',
 		allAssets: 'All release assets',
-		previewLabel: 'Desktop preview showing encrypted secrets in the production environment and a terminal syncing them to a local file.',
+		previewLabel: 'Desktop preview showing encrypted secrets in the production environment and a terminal saving them to a local file.',
 		securityKicker: 'SECURE BY DEFAULT',
 		securityTitle: 'Your secrets stay with your team.',
-		securitySummary: 'enbu uses GitHub as the shared layer without giving GitHub your plaintext values.',
+		securitySummary: 'Encryption and decryption happen on each device. Storage holds only ciphertext and signed history.',
 		features: [
 			['End-to-end encrypted', "Only a team member's local private key can decrypt a secret."],
-			['GitHub-native', 'No separate secret service, contract, or team account to operate.'],
-			['Stored in your keychain', 'Private keys stay in macOS Keychain, Secret Service, or Windows Credential Manager.'],
+			['Your own storage', 'No separate secret service, contract, or team account to operate.'],
+			['Keys stay on each device', 'Private keys use TPM or the Secure Enclave when available, otherwise the OS keyring.'],
 		],
-		footer: 'GitHub-native, end-to-end encrypted environment management.',
+		footer: 'End-to-end encrypted .env and file sharing.',
 	},
 	ja: {
 		description: 'チームの .env を端末で暗号化し、既存の OCI レジストリや S3 互換ストレージで共有します。',
@@ -76,7 +76,7 @@ const translations = {
 		ogDescription: '開発チームのためのオープンソースの .env 管理ツール。',
 		title: 'enbu | .env を暗号化して共有',
 		docs: 'ドキュメント',
-		heroSummary: 'API キーやパスワードを端末で暗号化し、チームで共有します。保存先は GitHub Container Registry、ほかの OCI レジストリ、S3 互換ストレージから選べます。',
+		heroSummary: 'API キーやパスワード、設定ファイルを端末で暗号化し、チームで共有します。保存先は GitHub Container Registry、ほかの OCI レジストリ、S3 互換ストレージから選べます。Git は不要です。',
 		chooseDownload: 'ダウンロードを選択',
 		downloadMacos: 'macOS版をダウンロード',
 		downloadWindows: 'Windows版をダウンロード',
@@ -84,7 +84,7 @@ const translations = {
 		mobileDownload: 'デスクトップ版を選択',
 		downloadDetail: 'macOS、Windows、Linuxに対応',
 		allAssets: 'すべての配布物を見る',
-		previewLabel: '本番環境のシークレットを一覧表示し、ターミナルでローカルファイルに同期する画面のプレビュー。',
+		previewLabel: '本番環境のシークレットを一覧表示し、ターミナルでローカルファイルに保存する画面のプレビュー。',
 		securityKicker: '最初から安全に',
 		securityTitle: 'シークレットはチームの中だけに。',
 		securitySummary: '暗号化と復号は端末で行います。保存先には暗号文と署名付きの履歴を保存します。',
@@ -199,7 +199,7 @@ const languages = [
 								<div class="secret-row"><span>STRIPE_SECRET_KEY</span><code>••••••••••••</code><b>Encrypted</b></div>
 								<div class="terminal-card">
 									<div class="terminal-title"><span></span><span></span><span></span><b>Terminal</b></div>
-									<code><em>$</em> enbu pull --env production<br /><span>✓ 3 secrets written to .env.production</span></code>
+									<code><em>$</em> enbu pull --env production<br /><span>✓ Wrote 1 file(s): .env.production</span></code>
 								</div>
 							</div>
 						</div>
@@ -218,7 +218,7 @@ const languages = [
 						<article>
 							<div class="feature-icon">
 								{index === 0 && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7l-8-4Zm-3 9 2 2 4-5" /></svg>}
-								{index === 1 && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.2-4-2-5-2.5m10 5v-3.1c0-.9.3-1.5.8-2-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.3-3.3 4.3 4.3 0 0 1 .1-3.3s1-.3 3.3 1.3a11.4 11.4 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3a4.3 4.3 0 0 1 .1 3.3 4.7 4.7 0 0 1 1.3 3.3c0 4.7-2.8 5.7-5.5 6 .5.5.8 1.3.8 2.4V22" transform="translate(-5)" /></svg>}
+								{index === 1 && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></svg>}
 								{index === 2 && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3m-11 0h12v10H6V11Zm6 4v2" /></svg>}
 							</div>
 							<h3>{title}</h3>
