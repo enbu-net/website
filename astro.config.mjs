@@ -17,6 +17,7 @@ export default defineConfig({
       title: "enbu",
       favicon: "/favicon.png",
       customCss: ["./src/styles/docs.css"],
+      components: { Search: "./src/components/Search.astro" },
       expressiveCode: { defaultProps: { wrap: true } },
       defaultLocale: "en",
       locales: {
