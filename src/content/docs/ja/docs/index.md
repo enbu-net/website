@@ -1,27 +1,28 @@
 ---
 title: はじめる
-description: enbu をインストールし、ワークスペースの作成から最初の .env の同期まで試します。
+description: enbu をインストールし、ワークスペースの作成から最初の .env の共有まで試します。
 sidebar:
   order: 1
 ---
 
 enbu をインストールして、手元の `.env` を共有できる状態にします。
 用途や他のツールとの違いは、[enbu とは](/ja/about/)を参照してください。
-すでにチームから `enbu.toml` を受け取っている場合は、インストール後に[チームへの参加手順](/ja/docs/team/#ワークスペースに参加する)へ進んでください。
+チームの管理者から招待コードを受け取っている場合は、インストール後に[チームへの参加手順](/ja/docs/team/#ワークスペースに参加する)へ進んでください。
 
 <figure class="docs-flow">
 <ol>
-<li><strong>インストール</strong><span>CLI</span></li>
-<li><strong>初期化</strong><span>enbu init</span></li>
-<li><strong>取り込み</strong><span>enbu import .env</span></li>
-<li><strong>同期</strong><span>enbu pull</span></li>
+<li><strong>インストール</strong><span>アプリまたは CLI</span></li>
+<li><strong>作成</strong><span>enbu init</span></li>
+<li><strong>共有</strong><span>enbu add .env</span></li>
+<li><strong>取得</strong><span>enbu pull</span></li>
 </ol>
-<figcaption>CLI で初めて使う場合は、インストールから始めて手元の .env を同期します。</figcaption>
+<figcaption>インストールしてワークスペースを作り、共有したいファイルを登録します。ほかの端末では enbu pull で受け取ります。</figcaption>
 </figure>
 
 ## インストール
 
-デスクトップ版のインストーラーは、[enbu のダウンロードページ](/ja/#download)または [GitHub Releases](https://github.com/enbu-net/enbu/releases/latest) から取得できます。
+コマンドに慣れていない場合は、デスクトップアプリを使うと画面の案内に沿って進められます。
+インストーラーは、[enbu のダウンロードページ](/ja/#download)または [GitHub Releases](https://github.com/enbu-net/enbu/releases/latest) から取得できます。
 
 CLI をインストールする場合は、お使いの OS に合わせて次のコマンドを実行します。
 
@@ -45,37 +46,54 @@ go install github.com/enbu-net/enbu@latest
 
 ## ワークスペースを作る
 
-GHCR を使う場合は、プロジェクトのフォルダで GitHub にログインし、`enbu init` を実行します。
-ログイン時は、CLI に表示されたコードをブラウザで承認します。
-認証トークンは OS keyring に保存されます。
+シークレットとメンバーをまとめて管理する単位を **ワークスペース** と呼びます。
+チームで最初に使う 1 人だけがワークスペースを作ります。
+ほかのメンバーは作らずに、[招待コードで参加](/ja/docs/team/#ワークスペースに参加する)します。
+
+デスクトップアプリでは、GitHub にログインしてプロジェクトのフォルダを開き、**新しいワークスペースを作る** を選びます。
+CLI では、プロジェクトのフォルダで次のコマンドを実行します。
 
 ```sh
 enbu auth login
 enbu init
 ```
 
-`origin` が GitHub を指していれば、enbu はリポジトリ名をもとに GHCR の保存先を提案します。
-GitHub のリモートがなければ、ログイン中のアカウントとフォルダ名をもとに提案します。
+ログイン時は、表示されたコードをブラウザで承認します。
+Git は必要ありません。
+保存先には GitHub Container Registry（GHCR）が提案されます。
+フォルダが GitHub のリポジトリなら、そのリポジトリの横に、そうでなければログイン中のアカウントとフォルダ名をもとに保存先を決めます。
 
-別の保存先を使う場合は、`--storage` を指定します。
+別の保存先を使う場合は、`--storage` に URL を指定します。
 OCI レジストリと S3 の選択は、[ストレージと移行](/ja/docs/storage/)を参照してください。
 
-`enbu init` は共有設定を `enbu.toml` に書き出し、最初の端末を管理者として登録します。
+`enbu init` は保存先などを `enbu.toml` に書き出し、最初の端末を管理者として登録します。
+`enbu.toml` に秘密の値は含まれません。
 
-## .env を取り込んで同期する
+## ファイルを共有する
 
-既存の `.env` がある場合は、`enbu import` で選択中の環境に登録します。
-`enbu pull` は、保存先から取得したシークレットを復号し、環境の出力ファイルに反映します。
+enbu では、`.env` も証明書や設定ファイルも同じように扱います。
+共有したいファイルを `enbu add` で登録します。
 
 ```sh
-enbu import .env
+enbu add .env
+```
+
+ファイルを編集したら、`enbu push` で変更を送ります。
+送る前に、変更したファイルの一覧を表示して確認します。
+
+```sh
+enbu status
+enbu push
+```
+
+ほかの端末では、`enbu pull` でファイルを受け取ります。
+デスクトップアプリでは、**ファイル** の画面から **ファイルを追加** と **変更を上げる** で同じ操作を行えます。
+
+```sh
 enbu pull
 ```
 
-1 件だけ登録する場合は、たとえば `enbu add API_KEY` を実行し、非表示のプロンプトに値を入力します。
-
-チームで共有するファイルは `enbu.toml` です。
-復号済みの `.env` は Git の追跡対象から外してください。
+受け取ったファイルは自分だけが読める権限で保存され、`.gitignore` に追加されます。
 他の端末を追加する手順は、[チームと権限](/ja/docs/team/)を参照してください。
 
 ## FAQ
@@ -83,12 +101,13 @@ enbu pull
 ### SSH 接続先から GitHub にログインできますか？
 
 CLI に表示されたコードを別の端末のブラウザで承認できます。
-接続先が Linux の場合は、認証トークンを保存できる OS keyring が必要です。
+接続先が Linux の場合は、認証トークンを保存できる TPM か、ロックを解除した OS keyring が必要です。
 
-### 取り込み先に同じキーがあると、値は上書きされますか？
+### Git や GitHub を使っていなくても始められますか？
 
-同じキーに異なる値があると、取り込みを中止します。
-取り込む値で置き換える場合は `enbu import .env --overwrite` を使います。
+始められます。
+GHCR を使う場合は GitHub のアカウントが必要ですが、Git のリポジトリは不要です。
+GitHub のアカウントがない場合は、ほかの OCI レジストリや S3 互換ストレージを `--storage` で指定します。
 
 ### GitHub アカウントを切り替えられますか？
 
