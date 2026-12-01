@@ -73,7 +73,7 @@ enbu rm certs/server.pem         # stop sharing it; your copy stays
 
 In the desktop app, the **Files** screen has the same actions.
 When someone else changed the same file since your last pull, `push` merges the two: a `.env` by variable, any other text file by line.
-A change that does not merge sends nothing and names the file.
+A change that does not merge sends nothing and names the file: keep a copy of your change, run `enbu pull --replace`, apply your change again and push, or run `enbu push --force` to send your version over theirs.
 
 A pull saves each file readable only by you and adds it to `.gitignore`.
 It asks before saving at a path this computer has not used yet, never writes into places such as `.git` or `.vscode`, and never replaces a file you changed without `--replace`.
